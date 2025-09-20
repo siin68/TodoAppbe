@@ -1,0 +1,53 @@
+### Test Authentication Endpoints
+
+### 1. Register new user (với email)
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "email": "testuser@example.com",
+  "password": "123456"
+}
+
+### 2. Login user
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "password": "123456"
+}
+
+### 3. Get current user info (requires token)
+GET http://localhost:3000/auth/me
+Authorization: Bearer YOUR_TOKEN_HERE
+
+### 4. Change password (requires token)
+PUT http://localhost:3000/auth/change-password
+Content-Type: application/json
+Authorization: Bearer YOUR_TOKEN_HERE
+
+{
+  "currentPassword": "123456",
+  "newPassword": "newpassword123"
+}
+
+### Test User Endpoints
+
+### 5. Get all users
+GET http://localhost:3000/users
+
+### 6. Get user by ID
+GET http://localhost:3000/users/1
+
+### 7. Search users
+GET http://localhost:3000/users/search/test
+
+### Test Health Endpoints
+
+### 8. Health check
+GET http://localhost:3000/health
+
+### 9. Database test
+GET http://localhost:3000/db-test

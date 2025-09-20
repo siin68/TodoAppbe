@@ -1,0 +1,25 @@
+// Schema cho TdoApp Database
+// Sử dụng Prisma ORM để quản lý database
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Model User để thay thế bảng users
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique @db.VarChar(255)
+  email     String   @unique @db.VarChar(255) // Thêm field email
+  password  String   // Field password
+  
+  // Timestamps tự động
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+  
+  @@map("users") // Map tới bảng users trong database
+}
